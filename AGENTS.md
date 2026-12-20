@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All LMS data is one JSON document in browser storage, read and written only through `src/lib/lms/store.ts` (`useDB`, `updateDB`). Why: a single seam to swap for a real backend later.
+- Business rules (fees, grading, attendance, statuses) are pure functions in `src/lib/lms/logic.ts`, tested in `src/test/`. Why: pages stay thin and rules stay verifiable.
+- `/admin/*` and `/student/*` render only after hydration behind the `LmsShell` session guard. Why: browser storage does not exist during server rendering.
+- List/CRUD screens are built from `DataTable` and `FormDialog` in `src/components/lms/`. Why: one consistent table and form behaviour across modules.
